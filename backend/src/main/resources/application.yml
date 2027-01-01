@@ -1,0 +1,93 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: smart-lending-backend
+  profiles:
+    default: dev
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:smart_lending_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  health:
+    mail:
+      enabled: false
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:VeriLendHackathon2026SuperSecretSigningKeyMustBeAtLeast64CharsLongForHS256!}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:3600000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174}
+  ml:
+    base-url: ${ML_SERVICE_URL:http://127.0.0.1:5000}
+    timeout-ms: ${ML_SERVICE_TIMEOUT_MS:15000}
+  ipfs:
+    api-url: ${IPFS_API_URL:http://localhost:5001}
+    gateway-url: ${IPFS_GATEWAY_URL:http://localhost:8081/ipfs}
+    timeout-ms: 10000
+  blockchain:
+    rpc-url: ${ETHEREUM_RPC_URL:}
+    chain-id: ${ETHEREUM_CHAIN_ID:31337}
+    contract-address: ${SMART_CONTRACT_ADDRESS:}
+    abi-path: ${SMART_CONTRACT_ABI_PATH:}
+    private-key: ${BLOCKCHAIN_PRIVATE_KEY:}
+  identity:
+    issuer-name: ${IDENTITY_ISSUER_NAME:VeriLend-Demo-Identity-Authority}
+    issuer-public-key: ${IDENTITY_ISSUER_PUBLIC_KEY:}
+  otp:
+    require-verified-registration: ${OTP_REQUIRE_VERIFICATION:true}
+    expiry-seconds: 600
+    max-attempts: 5
+  mail:
+    from: ${MAIL_FROM:${MAIL_USERNAME:noreply@verilend.local}}
+    lender-sandbox-recipient: ${MAIL_LENDER_SANDBOX_INBOX:}

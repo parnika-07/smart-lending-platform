@@ -1,0 +1,90 @@
+{
+  "model_name": "random_forest",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-18T07:35:09+00:00",
+  "sklearn_version": "1.9.1",
+  "random_state": 42,
+  "n_train": 800,
+  "n_test": 200,
+  "target": "bad_credit (1 = bad credit, 0 = good credit)",
+  "features": [
+    "duration_months",
+    "credit_amount",
+    "installment_rate",
+    "residence_since",
+    "existing_credits",
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings_status",
+    "employment_since",
+    "other_debtors",
+    "property",
+    "other_installment_plans",
+    "housing",
+    "job"
+  ],
+  "numeric_features": [
+    "duration_months",
+    "credit_amount",
+    "installment_rate",
+    "residence_since",
+    "existing_credits"
+  ],
+  "categorical_features": [
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings_status",
+    "employment_since",
+    "other_debtors",
+    "property",
+    "other_installment_plans",
+    "housing",
+    "job"
+  ],
+  "excluded_sensitive": [
+    "personal_status_sex",
+    "age",
+    "foreign_worker"
+  ],
+  "excluded_non_financial": [
+    "telephone",
+    "people_liable"
+  ],
+  "training_numeric_ranges": {
+    "duration_months": [
+      4.0,
+      60.0
+    ],
+    "credit_amount": [
+      276.0,
+      15945.0
+    ],
+    "installment_rate": [
+      1.0,
+      4.0
+    ],
+    "residence_since": [
+      1.0,
+      4.0
+    ],
+    "existing_credits": [
+      1.0,
+      4.0
+    ]
+  },
+  "rf_params": {
+    "n_estimators": 300,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "random_state": 42
+  },
+  "lr_params": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000,
+    "random_state": 42
+  }
+}

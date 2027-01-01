@@ -1,0 +1,84 @@
+{
+  "http_status": 200,
+  "request": {
+    "reference_id": "LOAN-1002",
+    "features": {
+      "checking_status": "A11",
+      "duration_months": 48,
+      "credit_history": "A30",
+      "purpose": "A42",
+      "credit_amount": 7119,
+      "savings_status": "A61",
+      "employment_since": "A73",
+      "installment_rate": 3,
+      "other_debtors": "A101",
+      "residence_since": 4,
+      "property": "A124",
+      "other_installment_plans": "A143",
+      "housing": "A153",
+      "existing_credits": 2,
+      "job": "A173"
+    },
+    "changes": {
+      "duration_months": 24,
+      "savings_status": "A62"
+    }
+  },
+  "response": {
+    "label": "HYPOTHETICAL: this is a what-if scenario computed with the model, not advice, a recommendation or a guaranteed outcome.",
+    "mode": "requested_changes",
+    "original_prediction": {
+      "predicted_class": "bad_credit",
+      "predicted_class_code": 1,
+      "bad_credit_probability": 0.8393,
+      "risk_score": 83.9,
+      "risk_category": "High"
+    },
+    "counterfactual_found": true,
+    "ignored_fields": [],
+    "input_warnings": [],
+    "changes": [
+      {
+        "feature": "duration_months",
+        "original_value": 48,
+        "hypothetical_value": 24
+      },
+      {
+        "feature": "savings_status",
+        "original_value": "A61",
+        "hypothetical_value": "A62"
+      }
+    ],
+    "hypothetical_features": {
+      "duration_months": 24,
+      "credit_amount": 7119.0,
+      "installment_rate": 3,
+      "residence_since": 4,
+      "existing_credits": 2,
+      "checking_status": "A11",
+      "credit_history": "A30",
+      "purpose": "A42",
+      "savings_status": "A62",
+      "employment_since": "A73",
+      "other_debtors": "A101",
+      "property": "A124",
+      "other_installment_plans": "A143",
+      "housing": "A153",
+      "job": "A173"
+    },
+    "new_prediction": {
+      "predicted_class": "bad_credit",
+      "predicted_class_code": 1,
+      "bad_credit_probability": 0.6926,
+      "risk_score": 69.3,
+      "risk_category": "High"
+    },
+    "probability_difference": -0.1467,
+    "risk_category_changed": false,
+    "alternatives": [],
+    "reference_id": "LOAN-1002",
+    "model_name": "random_forest",
+    "model_version": "1.0.0",
+    "disclaimer": "Decision-support output only. The probability is a model score trained on 1,000 historical German credit records, not a validated or guaranteed probability of default. Risk categories use demonstration thresholds, not validated lending cutoffs. The lender makes the final decision."
+  }
+}

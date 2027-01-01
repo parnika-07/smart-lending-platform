@@ -1,0 +1,33 @@
+{
+  "http_status": 422,
+  "request": {
+    "features": {
+      "checking_status": "A11",
+      "duration_months": 48,
+      "credit_history": "A30",
+      "purpose": "A42",
+      "savings_status": "A61",
+      "employment_since": "A73",
+      "installment_rate": 3,
+      "other_debtors": "A101",
+      "residence_since": 4,
+      "property": "A124",
+      "other_installment_plans": "A143",
+      "housing": "A153",
+      "existing_credits": 2,
+      "job": "A173"
+    }
+  },
+  "response": {
+    "error": {
+      "code": "validation_error",
+      "message": "One or more inputs are invalid.",
+      "details": [
+        {
+          "field": "credit_amount",
+          "message": "missing required feature"
+        }
+      ]
+    }
+  }
+}

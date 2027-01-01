@@ -1,0 +1,41 @@
+{
+  "http_status": 200,
+  "request": {
+    "reference_id": "LOAN-1001",
+    "features": {
+      "checking_status": "A14",
+      "duration_months": 12,
+      "credit_history": "A34",
+      "purpose": "A46",
+      "credit_amount": 2096,
+      "savings_status": "A61",
+      "employment_since": "A74",
+      "installment_rate": 2,
+      "other_debtors": "A101",
+      "residence_since": 3,
+      "property": "A121",
+      "other_installment_plans": "A143",
+      "housing": "A152",
+      "existing_credits": 1,
+      "job": "A172"
+    }
+  },
+  "response": {
+    "predicted_class": "good_credit",
+    "predicted_class_code": 0,
+    "bad_credit_probability": 0.1404,
+    "risk_score": 14.0,
+    "risk_category": "Low",
+    "reference_id": "LOAN-1001",
+    "model_name": "random_forest",
+    "model_version": "1.0.0",
+    "ignored_fields": [],
+    "input_warnings": [],
+    "decision_threshold": 0.5,
+    "risk_thresholds": {
+      "low_max": 0.3,
+      "medium_max": 0.6
+    },
+    "disclaimer": "Decision-support output only. The probability is a model score trained on 1,000 historical German credit records, not a validated or guaranteed probability of default. Risk categories use demonstration thresholds, not validated lending cutoffs. The lender makes the final decision."
+  }
+}

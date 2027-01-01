@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "Credit Risk ML API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Explainable credit-risk API (Random Forest + SHAP). Set base_url if the server is not on localhost:5000."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Predict - low risk borrower",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict-risk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict-risk"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"LOAN-1001\",\n  \"features\": {\n    \"checking_status\": \"A14\",\n    \"duration_months\": 12,\n    \"credit_history\": \"A34\",\n    \"purpose\": \"A46\",\n    \"credit_amount\": 2096,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A74\",\n    \"installment_rate\": 2,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 3,\n    \"property\": \"A121\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A152\",\n    \"existing_credits\": 1,\n    \"job\": \"A172\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Predict - medium risk borrower",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict-risk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict-risk"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"LOAN-1003\",\n  \"features\": {\n    \"checking_status\": \"A12\",\n    \"duration_months\": 24,\n    \"credit_history\": \"A34\",\n    \"purpose\": \"A40\",\n    \"credit_amount\": 4000,\n    \"savings_status\": \"A62\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 2,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 3,\n    \"property\": \"A121\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A152\",\n    \"existing_credits\": 1,\n    \"job\": \"A172\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Predict - high risk borrower",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict-risk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict-risk"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"LOAN-1002\",\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": 48,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"credit_amount\": 7119,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A153\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Explain risk (SHAP)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/explain-risk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "explain-risk"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"LOAN-1002\",\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": 48,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"credit_amount\": 7119,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A153\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  },\n  \"top_n\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Counterfactual - suggested",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/counterfactual",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "counterfactual"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"LOAN-1002\",\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": 48,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"credit_amount\": 7119,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A153\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Counterfactual - requested what-if",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/counterfactual",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "counterfactual"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference_id\": \"LOAN-1002\",\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": 48,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"credit_amount\": 7119,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A153\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  },\n  \"changes\": {\n    \"duration_months\": 24,\n    \"savings_status\": \"A62\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ERROR - invalid values (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict-risk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict-risk"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": -5,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"credit_amount\": 7119,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"XXX\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ERROR - missing feature (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/predict-risk",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "predict-risk"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": 48,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A153\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ERROR - immutable feature in counterfactual (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/counterfactual",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "counterfactual"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": {\n    \"checking_status\": \"A11\",\n    \"duration_months\": 48,\n    \"credit_history\": \"A30\",\n    \"purpose\": \"A42\",\n    \"credit_amount\": 7119,\n    \"savings_status\": \"A61\",\n    \"employment_since\": \"A73\",\n    \"installment_rate\": 3,\n    \"other_debtors\": \"A101\",\n    \"residence_since\": 4,\n    \"property\": \"A124\",\n    \"other_installment_plans\": \"A143\",\n    \"housing\": \"A153\",\n    \"existing_credits\": 2,\n    \"job\": \"A173\"\n  },\n  \"changes\": {\n    \"credit_history\": \"A32\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

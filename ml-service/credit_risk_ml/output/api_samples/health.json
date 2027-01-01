@@ -1,0 +1,18 @@
+{
+  "http_status": 200,
+  "request": null,
+  "response": {
+    "status": "ok",
+    "model_loaded": true,
+    "explainer_loaded": true,
+    "model_name": "random_forest",
+    "model_version": "1.0.0",
+    "n_features": 15,
+    "risk_thresholds": {
+      "low_max": 0.3,
+      "medium_max": 0.6
+    },
+    "decision_threshold": 0.5,
+    "trained_at_utc": "2026-12-18T07:35:09+00:00"
+  }
+}

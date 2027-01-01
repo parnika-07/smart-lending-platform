@@ -1,0 +1,161 @@
+{
+  "http_status": 200,
+  "request": {
+    "reference_id": "LOAN-1002",
+    "features": {
+      "checking_status": "A11",
+      "duration_months": 48,
+      "credit_history": "A30",
+      "purpose": "A42",
+      "credit_amount": 7119,
+      "savings_status": "A61",
+      "employment_since": "A73",
+      "installment_rate": 3,
+      "other_debtors": "A101",
+      "residence_since": 4,
+      "property": "A124",
+      "other_installment_plans": "A143",
+      "housing": "A153",
+      "existing_credits": 2,
+      "job": "A173"
+    }
+  },
+  "response": {
+    "label": "HYPOTHETICAL: this is a what-if scenario computed with the model, not advice, a recommendation or a guaranteed outcome.",
+    "mode": "suggested_changes",
+    "original_prediction": {
+      "predicted_class": "bad_credit",
+      "predicted_class_code": 1,
+      "bad_credit_probability": 0.8393,
+      "risk_score": 83.9,
+      "risk_category": "High"
+    },
+    "counterfactual_found": true,
+    "ignored_fields": [],
+    "input_warnings": [],
+    "changes": [
+      {
+        "feature": "savings_status",
+        "original_value": "A61",
+        "hypothetical_value": "A64"
+      },
+      {
+        "feature": "checking_status",
+        "original_value": "A11",
+        "hypothetical_value": "A13"
+      }
+    ],
+    "hypothetical_features": {
+      "duration_months": 48,
+      "credit_amount": 7119.0,
+      "installment_rate": 3,
+      "residence_since": 4,
+      "existing_credits": 2,
+      "checking_status": "A13",
+      "credit_history": "A30",
+      "purpose": "A42",
+      "savings_status": "A64",
+      "employment_since": "A73",
+      "other_debtors": "A101",
+      "property": "A124",
+      "other_installment_plans": "A143",
+      "housing": "A153",
+      "job": "A173"
+    },
+    "new_prediction": {
+      "predicted_class": "bad_credit",
+      "predicted_class_code": 1,
+      "bad_credit_probability": 0.5479,
+      "risk_score": 54.8,
+      "risk_category": "Medium"
+    },
+    "probability_difference": -0.2914,
+    "risk_category_changed": true,
+    "alternatives": [
+      {
+        "changes": [
+          {
+            "feature": "installment_rate",
+            "original_value": 3,
+            "hypothetical_value": 2
+          },
+          {
+            "feature": "savings_status",
+            "original_value": "A61",
+            "hypothetical_value": "A64"
+          }
+        ],
+        "hypothetical_features": {
+          "duration_months": 48,
+          "credit_amount": 7119.0,
+          "installment_rate": 2,
+          "residence_since": 4,
+          "existing_credits": 2,
+          "checking_status": "A11",
+          "credit_history": "A30",
+          "purpose": "A42",
+          "savings_status": "A64",
+          "employment_since": "A73",
+          "other_debtors": "A101",
+          "property": "A124",
+          "other_installment_plans": "A143",
+          "housing": "A153",
+          "job": "A173"
+        },
+        "new_prediction": {
+          "predicted_class": "bad_credit",
+          "predicted_class_code": 1,
+          "bad_credit_probability": 0.5869,
+          "risk_score": 58.7,
+          "risk_category": "Medium"
+        },
+        "probability_difference": -0.2524,
+        "risk_category_changed": true
+      },
+      {
+        "changes": [
+          {
+            "feature": "installment_rate",
+            "original_value": 3,
+            "hypothetical_value": 2
+          },
+          {
+            "feature": "checking_status",
+            "original_value": "A11",
+            "hypothetical_value": "A13"
+          }
+        ],
+        "hypothetical_features": {
+          "duration_months": 48,
+          "credit_amount": 7119.0,
+          "installment_rate": 2,
+          "residence_since": 4,
+          "existing_credits": 2,
+          "checking_status": "A13",
+          "credit_history": "A30",
+          "purpose": "A42",
+          "savings_status": "A61",
+          "employment_since": "A73",
+          "other_debtors": "A101",
+          "property": "A124",
+          "other_installment_plans": "A143",
+          "housing": "A153",
+          "job": "A173"
+        },
+        "new_prediction": {
+          "predicted_class": "bad_credit",
+          "predicted_class_code": 1,
+          "bad_credit_probability": 0.6039,
+          "risk_score": 60.4,
+          "risk_category": "High"
+        },
+        "probability_difference": -0.2354,
+        "risk_category_changed": false
+      }
+    ],
+    "reference_id": "LOAN-1002",
+    "model_name": "random_forest",
+    "model_version": "1.0.0",
+    "disclaimer": "Decision-support output only. The probability is a model score trained on 1,000 historical German credit records, not a validated or guaranteed probability of default. Risk categories use demonstration thresholds, not validated lending cutoffs. The lender makes the final decision."
+  }
+}

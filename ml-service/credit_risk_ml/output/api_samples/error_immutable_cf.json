@@ -1,0 +1,37 @@
+{
+  "http_status": 422,
+  "request": {
+    "features": {
+      "checking_status": "A11",
+      "duration_months": 48,
+      "credit_history": "A30",
+      "purpose": "A42",
+      "credit_amount": 7119,
+      "savings_status": "A61",
+      "employment_since": "A73",
+      "installment_rate": 3,
+      "other_debtors": "A101",
+      "residence_since": 4,
+      "property": "A124",
+      "other_installment_plans": "A143",
+      "housing": "A153",
+      "existing_credits": 2,
+      "job": "A173"
+    },
+    "changes": {
+      "credit_history": "A32"
+    }
+  },
+  "response": {
+    "error": {
+      "code": "validation_error",
+      "message": "One or more inputs are invalid.",
+      "details": [
+        {
+          "field": "credit_history",
+          "message": "cannot be changed in a counterfactual; allowed: ['duration_months', 'credit_amount', 'installment_rate', 'savings_status', 'checking_status', 'other_installment_plans', 'other_debtors']"
+        }
+      ]
+    }
+  }
+}

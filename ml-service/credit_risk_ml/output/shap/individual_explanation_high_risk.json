@@ -1,0 +1,188 @@
+{
+  "features": {
+    "duration_months": 48,
+    "credit_amount": 7119.0,
+    "installment_rate": 3,
+    "residence_since": 4,
+    "existing_credits": 2,
+    "checking_status": "A11",
+    "credit_history": "A30",
+    "purpose": "A42",
+    "savings_status": "A61",
+    "employment_since": "A73",
+    "other_debtors": "A101",
+    "property": "A124",
+    "other_installment_plans": "A143",
+    "housing": "A153",
+    "job": "A173"
+  },
+  "prediction": {
+    "predicted_class": "bad_credit",
+    "predicted_class_code": 1,
+    "bad_credit_probability": 0.8393,
+    "risk_score": 83.9,
+    "risk_category": "High"
+  },
+  "explanation": {
+    "method": "SHAP TreeExplainer (interventional, 100-borrower training background) on the Random Forest",
+    "explained_class": "bad_credit",
+    "units": "probability points of bad-credit probability",
+    "base_value": 0.3852,
+    "sum_of_contributions": 0.454,
+    "reconstructed_probability": 0.8393,
+    "contributions": [
+      {
+        "feature": "checking_status",
+        "feature_value": "A11",
+        "feature_value_label": "< 0 DM",
+        "shap_value": 0.1524,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "duration_months",
+        "feature_value": 48,
+        "feature_value_label": "48",
+        "shap_value": 0.0823,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "credit_history",
+        "feature_value": "A30",
+        "feature_value_label": "no credits taken / all paid back duly",
+        "shap_value": 0.0652,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "property",
+        "feature_value": "A124",
+        "feature_value_label": "unknown / no property",
+        "shap_value": 0.0523,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "savings_status",
+        "feature_value": "A61",
+        "feature_value_label": "< 100 DM",
+        "shap_value": 0.0496,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "housing",
+        "feature_value": "A153",
+        "feature_value_label": "for free",
+        "shap_value": 0.0216,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "credit_amount",
+        "feature_value": 7119.0,
+        "feature_value_label": "7119.0",
+        "shap_value": 0.0129,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "installment_rate",
+        "feature_value": 3,
+        "feature_value_label": "3",
+        "shap_value": 0.0114,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "job",
+        "feature_value": "A173",
+        "feature_value_label": "skilled employee / official",
+        "shap_value": 0.0091,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "existing_credits",
+        "feature_value": 2,
+        "feature_value_label": "2",
+        "shap_value": 0.0069,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "employment_since",
+        "feature_value": "A73",
+        "feature_value_label": "1 to < 4 years",
+        "shap_value": -0.006,
+        "direction": "decreases_bad_credit_risk"
+      },
+      {
+        "feature": "other_installment_plans",
+        "feature_value": "A143",
+        "feature_value_label": "none",
+        "shap_value": -0.0058,
+        "direction": "decreases_bad_credit_risk"
+      },
+      {
+        "feature": "purpose",
+        "feature_value": "A42",
+        "feature_value_label": "furniture/equipment",
+        "shap_value": -0.0046,
+        "direction": "decreases_bad_credit_risk"
+      },
+      {
+        "feature": "residence_since",
+        "feature_value": 4,
+        "feature_value_label": "4",
+        "shap_value": 0.0035,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "other_debtors",
+        "feature_value": "A101",
+        "feature_value_label": "none",
+        "shap_value": 0.0033,
+        "direction": "increases_bad_credit_risk"
+      }
+    ],
+    "top_risk_increasing_factors": [
+      {
+        "feature": "checking_status",
+        "feature_value": "A11",
+        "feature_value_label": "< 0 DM",
+        "shap_value": 0.1524,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "duration_months",
+        "feature_value": 48,
+        "feature_value_label": "48",
+        "shap_value": 0.0823,
+        "direction": "increases_bad_credit_risk"
+      },
+      {
+        "feature": "credit_history",
+        "feature_value": "A30",
+        "feature_value_label": "no credits taken / all paid back duly",
+        "shap_value": 0.0652,
+        "direction": "increases_bad_credit_risk"
+      }
+    ],
+    "top_risk_decreasing_factors": [
+      {
+        "feature": "employment_since",
+        "feature_value": "A73",
+        "feature_value_label": "1 to < 4 years",
+        "shap_value": -0.006,
+        "direction": "decreases_bad_credit_risk"
+      },
+      {
+        "feature": "other_installment_plans",
+        "feature_value": "A143",
+        "feature_value_label": "none",
+        "shap_value": -0.0058,
+        "direction": "decreases_bad_credit_risk"
+      },
+      {
+        "feature": "purpose",
+        "feature_value": "A42",
+        "feature_value_label": "furniture/equipment",
+        "shap_value": -0.0046,
+        "direction": "decreases_bad_credit_risk"
+      }
+    ],
+    "note": "Positive values push the bad-credit probability up, negative values push it down, relative to the average training borrower (base_value). SHAP explains the model's behaviour; it does not prove causation."
+  }
+}

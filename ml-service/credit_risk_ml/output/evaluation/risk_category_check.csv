@@ -1,0 +1,4 @@
+risk_category,n_test,observed_bad_rate
+Low,77,0.117
+Medium,86,0.279
+High,37,0.73
